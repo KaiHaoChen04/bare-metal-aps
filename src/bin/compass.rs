@@ -13,6 +13,9 @@ use microbit::{
     Board,
 };
 
+const MAGNETIC_FIELD: i32 = 30000;
+const GRAVITY_STRENGTH: i32 = 700;
+
 #[entry]
 fn main() -> ! {
     let mut board = Board::take().unwrap();
