@@ -31,7 +31,8 @@ fn main() -> ! {
     //Use the system timer as delay provider
     let mut delay = Delay::new(board.SYST);
 
-    writeln!(serial, "Ready").unwrap();
-
+    // Set up the I2C controller and Inertial Measurement Unit
+    writeln!(serial, "Setting up IMU...").unwrap();
+    let i2c = Twim::new(board.TWIM0, board.i2c_internal.into(), FREQUENCY_A::K100);
     loop {}
 }
