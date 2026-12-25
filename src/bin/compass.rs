@@ -5,11 +5,14 @@ extern crate panic_halt as _;
 
 use core::fmt::Write;
 use cortex_m_rt::entry;
+use embedded_hal::digital::InputPin;
+use lsm303agr::{AccelMode, AccelOutputDataRate, Lsm303agr, MagMode, MagOutputDataRate};
 use microbit::{
     hal::{
         uarte::{Baudrate, Parity, Uarte},
         Delay,
     },
+    pac::twim0::frequency::FREQUENCY_A,
     Board,
 };
 
@@ -34,5 +37,7 @@ fn main() -> ! {
     // Set up the I2C controller and Inertial Measurement Unit
     writeln!(serial, "Setting up IMU...").unwrap();
     let i2c = Twim::new(board.TWIM0, board.i2c_internal.into(), FREQUENCY_A::K100);
+    let mut imu = Lsm303agr::new_with_i2c(i2c);
+    imu.init().unwrap(); // wakes the sensor
     loop {}
 }
