@@ -9,6 +9,7 @@ use embedded_hal::digital::InputPin;
 use lsm303agr::{AccelMode, AccelOutputDataRate, Lsm303agr, MagMode, MagOutputDataRate};
 use microbit::{
     hal::{
+        twim::Twim,
         uarte::{Baudrate, Parity, Uarte},
         Delay,
     },
