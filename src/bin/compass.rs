@@ -40,5 +40,8 @@ fn main() -> ! {
     let i2c = Twim::new(board.TWIM0, board.i2c_internal.into(), FREQUENCY_A::K100);
     let mut imu = Lsm303agr::new_with_i2c(i2c);
     imu.init().unwrap(); // wakes the sensor
+    imu.set_accel_mode_and_odr(&mut delay, AccelMode::Normal, AccelOutputDataRate::Hz50)
+        .unwrap();
+
     loop {}
 }
