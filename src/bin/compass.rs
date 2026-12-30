@@ -42,6 +42,8 @@ fn main() -> ! {
     imu.init().unwrap(); // wakes the sensor
     imu.set_accel_mode_and_odr(&mut delay, AccelMode::Normal, AccelOutputDataRate::Hz50)
         .unwrap();
+    let mut imu = imu.into_mag_continous().ok().unwrap(); //variable shadow turns imu into
+                                                          //continous state
 
     loop {}
 }
