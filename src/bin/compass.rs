@@ -15,6 +15,7 @@ use microbit::{
     },
     pac::twim0::frequency::FREQUENCY_A,
     Board,
+    display::blocking::Display,
 };
 
 const MAGNETIC_FIELD: i32 = 30000;
@@ -44,6 +45,7 @@ fn main() -> ! {
         .unwrap();
     let mut imu = imu.into_mag_continous().ok().unwrap(); //variable shadow turns imu into
                                                           //continous state
-
+    // set up display & timer
+    let display = 
     loop {}
 }
