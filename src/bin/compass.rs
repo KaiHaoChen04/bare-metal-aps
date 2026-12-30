@@ -8,14 +8,14 @@ use cortex_m_rt::entry;
 use embedded_hal::digital::InputPin;
 use lsm303agr::{AccelMode, AccelOutputDataRate, Lsm303agr, MagMode, MagOutputDataRate};
 use microbit::{
+    display::blocking::Display,
     hal::{
         twim::Twim,
         uarte::{Baudrate, Parity, Uarte},
-        Delay,
+        Delay, Timer,
     },
     pac::twim0::frequency::FREQUENCY_A,
     Board,
-    display::blocking::Display,
 };
 
 const MAGNETIC_FIELD: i32 = 30000;
@@ -45,7 +45,9 @@ fn main() -> ! {
         .unwrap();
     let mut imu = imu.into_mag_continous().ok().unwrap(); //variable shadow turns imu into
                                                           //continous state
+
     // set up display & timer
-    let display = 
+    let display = Display::new(board.TIMER0);
+    let timer = Timer::new(board.display_pins);
     loop {}
 }
