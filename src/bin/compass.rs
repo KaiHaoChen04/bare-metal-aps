@@ -21,6 +21,11 @@ use microbit::{
 const MAGNETIC_FIELD: i32 = 30000;
 const GRAVITY_STRENGTH: i32 = 700;
 
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+enum Mode {
+    Compass,
+    Accelerometer,
+}
 #[entry]
 fn main() -> ! {
     let mut board = Board::take().unwrap();
@@ -49,5 +54,10 @@ fn main() -> ! {
     // set up display & timer
     let display = Display::new(board.TIMER0);
     let timer = Timer::new(board.display_pins);
+
+    let mut mode = Mode::Compass;
+    let mut button_pressed = false;
+
+    writeln!(serial, "Ready").unwrap();
     loop {}
 }
